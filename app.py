@@ -81,6 +81,10 @@ def remove():
     vector_store.remove_embedding(citizen_id)
     return jsonify({"status": "ok"})
 
+@app.route('/health', methods=['GET'])
+def health():
+    return jsonify({"status": "UP"}), 200
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=True)
